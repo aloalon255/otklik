@@ -11,14 +11,16 @@ def test_backend_importable():
 
 def test_models_defined():
     models = None
-    for name in ("src.backend.models", "models"):
+    last_error = None
+    for name in ("models", "src.backend.models"):
         try:
             models = importlib.import_module(name)
             break
-        except ImportError:
+        except Exception as exc:
+            last_error = exc
             continue
 
-    assert models is not None, "Не удалось импортировать models.py"
+    assert models is not None, f"Не удалось импортировать models.py: {last_error}"
 
     table_names = [
         n for n in dir(models)
@@ -31,7 +33,7 @@ def test_models_defined():
 
 def test_security_has_password_helpers():
     security = None
-    for name in ("src.backend.security", "security"):
+    for name in ("security", "src.backend.security"):
         try:
             security = importlib.import_module(name)
             break
