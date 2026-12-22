@@ -1,0 +1,38 @@
+@startuml
+class User {
+  +id: int
+  +unique_id: string
+  +login: string
+  +email: string
+  +role: string
+  +password_hash: string
+}
+class Feedback {
+  +id: int
+  +title: string
+  +rating: int
+  +text: string
+  +status: string
+}
+class SupportTicket {
+  +id: int
+  +ticket_type: string
+  +status: string
+  +rating: int
+}
+class SupportMessage {
+  +id: int
+  +text: string
+  +image_url: string
+}
+class Announcement {
+  +id: int
+  +title: string
+  +text: string
+  +content_type: string
+}
+User "1" -- "*" Feedback : оставляет
+User "1" -- "*" SupportTicket : создаёт
+SupportTicket "1" -- "*" SupportMessage : содержит
+User "1" -- "*" Announcement : получает
+@enduml

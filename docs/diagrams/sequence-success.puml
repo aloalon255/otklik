@@ -1,0 +1,12 @@
+@startuml
+actor Пользователь
+participant Frontend
+participant Backend
+database DB
+Пользователь -> Frontend : contact, login, password
+Frontend -> Backend : POST /api/auth/register
+Backend -> DB : INSERT user
+DB --> Backend : id
+Backend --> Frontend : 200 {token, user}
+Frontend --> Пользователь : главная страница
+@enduml

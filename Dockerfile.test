@@ -1,0 +1,13 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY src/backend/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt pytest httpx
+
+COPY src/backend/ /app/src/backend/
+COPY tests/ /app/tests/
+
+ENV PYTHONPATH=/app:/app/src/backend
+
+CMD ["pytest", "tests/", "-v"]

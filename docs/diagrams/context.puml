@@ -1,0 +1,17 @@
+@startuml
+actor Пользователь
+actor Модератор
+actor Администратор
+rectangle "Отклик" {
+  [Frontend]
+  [Backend]
+}
+database "SQLite" as DB
+file "uploads/" as FS
+Пользователь --> [Frontend]
+Модератор --> [Frontend]
+Администратор --> [Frontend]
+[Frontend] --> [Backend] : HTTP /api
+[Backend] --> DB
+[Backend] --> FS
+@enduml

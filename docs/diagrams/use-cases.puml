@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+actor Пользователь
+actor Модератор
+actor Администратор
+rectangle "Отклик" {
+  usecase "FR-1 Регистрация" as UC1
+  usecase "FR-2 Вход" as UC2
+  usecase "FR-3 Создать отзыв" as UC3
+  usecase "FR-4 Мои отзывы" as UC4
+  usecase "FR-5 Модерация отзыва" as UC5
+  usecase "FR-6 Создать обращение" as UC6
+  usecase "FR-7 Ответ и закрытие" as UC7
+  usecase "FR-8 Купить тариф" as UC8
+}
+Пользователь --> UC1
+Пользователь --> UC2
+Пользователь --> UC3
+Пользователь --> UC4
+Пользователь --> UC6
+Пользователь --> UC8
+Модератор --> UC5
+Модератор --> UC7
+Администратор --> UC5
+@enduml

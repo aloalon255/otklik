@@ -1,0 +1,9 @@
+@startuml
+actor Пользователь
+participant Frontend
+participant Backend
+Пользователь -> Frontend : identifier + неверный пароль
+Frontend -> Backend : POST /api/auth/login
+Backend --> Frontend : 401 {"detail": "Неверные учетные данные"}
+Frontend --> Пользователь : сообщение об ошибке
+@enduml
