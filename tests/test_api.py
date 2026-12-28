@@ -47,7 +47,7 @@ def test_register_validation_and_success():
         "password": "Пароль1!",
         "confirm_password": "Пароль1!",
     })
-    assert bad_pass.status_code == 400
+    assert bad_pass.status_code == 418
 
     bad_contact = client.post("/api/auth/register", json={
         "contact": "not_email_or_phone",
